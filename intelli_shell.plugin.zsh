@@ -7,8 +7,14 @@
 # @license: MIT AND Apache-2.0
 #
 
-if command -v intelli-shell >/dev/null 2>&1; then
-    eval "$(intelli-shell init zsh)"
-else
-    log_error "cannot initialize intelli-shell, it's not on the path"
-fi
+zplugins_declare_plugin_dependencies intelli_shell shlog
+
+intelli_shell_plugin_init() {
+    builtin emulate -L zsh
+
+    if command -v intelli-shell >/dev/null 2>&1; then
+        zplugins_register_deferred_eval intelli_shell intelli-shell init zsh
+    else
+        log_error "cannot initialize intelli-shell, it's not on the path"
+    fi
+}
