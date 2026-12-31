@@ -7,8 +7,6 @@
 # @license: MIT AND Apache-2.0
 #
 
-zplugins_declare_plugin_dependencies intelli_shell shlog
-
 intelli_shell_plugin_init() {
     builtin emulate -L zsh
 
